@@ -130,6 +130,22 @@
 .qr-stage img { width: 190px; height: 190px; object-fit: contain; border-radius: 10px; }
 .qr-placeholder { font-size: 13px; color: var(--ink-soft); }
 
+/* 翻译与名人名言 */
+.quote-box { border-color: #e2d6ff; box-shadow: 0 8px 20px rgba(180, 160, 235, 0.14); }
+.translate-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.translate-row select {
+  flex: 1; min-width: 150px; height: 36px; border-radius: 11px;
+  border: 1px solid #d8eeff; background: #fff; color: var(--ink);
+  padding: 0 10px; font-size: 13px; outline: none;
+}
+.fanyi-result {
+  background: #fff; border: 2px solid #d8eeff; border-radius: 18px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+  min-height: 104px; box-shadow: 0 8px 20px rgba(126, 195, 248, 0.14);
+}
+.fanyi-src { font-size: 13px; color: var(--ink-soft); line-height: 1.6; }
+.fanyi-dst { font-size: 17px; font-weight: 800; line-height: 1.6; color: var(--ink); }
+
 @media (max-width: 860px) {
   .tools-grid { grid-template-columns: 1fr; }
 }

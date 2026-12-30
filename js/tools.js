@@ -6,11 +6,13 @@
     twqh: "https://api.yaohud.cn/api/randtext/twqh",
     tarot: "https://api.yaohud.cn/api/v6/tarot_cards/api",
     qrcode: "https://api.yaohud.cn/api/v2/phpqrcode/qrcode",
-    love: "https://api.yaohud.cn/api/randtext/aiqingyl"
+    love: "https://api.yaohud.cn/api/randtext/aiqingyl",
+    fanyi: "https://api.yaohud.cn/api/v5/fanyi",
+    quote: "https://api.yaohud.cn/api/randtext/get"
   };
 
   var $ = function (id) { return document.getElementById(id); };
-  var state = { twqh: "", love: "", qrUrl: "", searchSeq: 0 };
+  var state = { twqh: "", love: "", quote: "", fanyiResult: "", qrUrl: "", searchSeq: 0 };
 
   function apiUrl(base, params) {
     var url = base + "?key=" + encodeURIComponent(KEY);
@@ -220,6 +222,45 @@
     });
   }
 
+  // 翻译
+  function translate() {
+    var text = $("fanyiText").value.trim();
+    if (!text) { toast("先输入要翻译的内容"); $("fanyiText").focus(); return; }
+    var pair = $("fanyiDirection").value.split(",");
+    $("fanyiGo").disabled = true;
+    $("fanyiMeta").textContent = "正在翻译…";
+    fetchJson(API.fanyi, { text: text, from: pair[0], to: pair[1] }).then(function (data) {
+      var inner = data && data.data ? data.data : data;
+      var result = inner && (inner.jieguo || inner.result || inner.translated || inner.text);
+      if (typeof result !== "string") throw new Error("接口未返回译文");
+      var original = inner.yuanwen || text;
+      $("fanyiSrc").textContent = "原文：" + original;
+      $("fanyiDst").textContent = result;
+      state.fanyiResult = result;
+      $("fanyiMeta").textContent = "翻译完成";
+    }).catch(function (err) {
+      $("fanyiMeta").textContent = err.message;
+    }).then(function () {
+      $("fanyiGo").disabled = false;
+    });
+  }
+
+  // 名人名言
+  function loadQuote() {
+    $("quoteRandom").disabled = true;
+    fetchJson(API.quote).then(function (data) {
+      var text = textOf(data);
+      if (!text) throw new Error("接口未返回内容");
+      state.quote = text;
+      $("quoteText").textContent = text;
+      $("quoteMeta").textContent = "已更新一句名人名言";
+    }).catch(function (err) {
+      $("quoteMeta").textContent = err.message;
+    }).then(function () {
+      $("quoteRandom").disabled = false;
+    });
+  }
+
   // 事件绑定
   $("twqhRandom").addEventListener("click", loadTwqh);
   $("twqhCopy").addEventListener("click", function () { copyText(state.twqh); });
@@ -239,6 +280,18 @@
   $("loveRandom").addEventListener("click", loadLove);
   $("loveCopy").addEventListener("click", function () { copyText(state.love); });
 
+  $("fanyiGo").addEventListener("click", translate);
+  $("fanyiUseLine").addEventListener("click", function () {
+    if (!state.twqh) { toast("请先生成一句土味情话"); return; }
+    $("fanyiText").value = state.twqh;
+    translate();
+  });
+  $("fanyiCopy").addEventListener("click", function () { copyText(state.fanyiResult); });
+
+  $("quoteRandom").addEventListener("click", loadQuote);
+  $("quoteCopy").addEventListener("click", function () { copyText(state.quote); });
+
   loadTwqh();
   loadLove();
+  loadQuote();
 })();

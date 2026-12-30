@@ -50,12 +50,14 @@
     <section class="tools-hero">
       <span class="eyebrow"><i></i> PINK × BLUE · LOVE TOOLKIT</span>
       <h1>恋爱<em>工具箱</em></h1>
-      <p>土味情话、塔罗牌、二维码生成、爱情语录，一次全都有。</p>
+      <p>土味情话、塔罗牌、二维码生成、爱情语录、翻译、名人名言，一次全都有。</p>
       <div class="anchor-chips">
         <a href="#card-twqh">土味情话</a>
         <a href="#card-tarot">塔罗牌</a>
         <a href="#card-qr">二维码生成</a>
         <a href="#card-love">爱情语录</a>
+        <a href="#card-fanyi">翻译</a>
+        <a href="#card-quote">名人名言</a>
       </div>
     </section>
 
@@ -134,6 +136,47 @@
           <button type="button" class="tool-btn" id="loveCopy">复制</button>
         </div>
         <div class="tool-meta" id="loveMeta"></div>
+      </article>
+
+      <!-- 翻译 -->
+      <article class="tool-card" id="card-fanyi">
+        <div class="tool-head">
+          <span class="tool-icon blue">文</span>
+          <div><h2>翻译</h2><p>把想说的话译成另一种语言</p></div>
+        </div>
+        <div class="translate-row">
+          <select id="fanyiDirection" aria-label="翻译方向">
+            <option value="zh,en">中文 → 英文</option>
+            <option value="en,zh">英文 → 中文</option>
+            <option value="auto,en">自动识别 → 英文</option>
+            <option value="auto,zh">自动识别 → 中文</option>
+          </select>
+          <button type="button" class="tool-btn" id="fanyiUseLine">用土味情话</button>
+        </div>
+        <textarea id="fanyiText" rows="3" placeholder="输入要翻译的内容…" maxlength="500">我爱你，想把每一句情话都讲给你听。</textarea>
+        <div class="tool-actions">
+          <button type="button" class="tool-btn primary" id="fanyiGo">开始翻译</button>
+          <button type="button" class="tool-btn" id="fanyiCopy">复制译文</button>
+        </div>
+        <div class="fanyi-result" id="fanyiResult">
+          <div class="fanyi-src" id="fanyiSrc">原文将显示在这里</div>
+          <div class="fanyi-dst" id="fanyiDst">译文将显示在这里</div>
+        </div>
+        <div class="tool-meta" id="fanyiMeta"></div>
+      </article>
+
+      <!-- 名人名言 -->
+      <article class="tool-card" id="card-quote">
+        <div class="tool-head">
+          <span class="tool-icon pink">❝</span>
+          <div><h2>名人名言</h2><p>随机一句值得收藏的话</p></div>
+        </div>
+        <div class="display-box quote-box" id="quoteText">正在为你准备一句名人名言…</div>
+        <div class="tool-actions">
+          <button type="button" class="tool-btn primary" id="quoteRandom">换一句</button>
+          <button type="button" class="tool-btn" id="quoteCopy">复制</button>
+        </div>
+        <div class="tool-meta" id="quoteMeta"></div>
       </article>
     </section>
   </main>
