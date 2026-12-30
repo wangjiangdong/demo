@@ -1,0 +1,135 @@
+.active-nav {
+  background: linear-gradient(120deg, #ffa3cb, #9ad3ff);
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+.tools-hero { text-align: center; padding: 30px 0 34px; }
+.tools-hero h1 { margin: 10px 0 8px; font-size: clamp(30px, 4vw, 46px); }
+.tools-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(120deg, var(--pink-400), var(--blue-400));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tools-hero p { margin: 0 0 18px; color: var(--ink-soft); font-size: 15px; }
+.anchor-chips { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
+.anchor-chips a {
+  text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.82); color: var(--ink-soft);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 16px rgba(177, 188, 220, 0.14);
+  transition: transform .2s, background .2s;
+}
+.anchor-chips a:hover { transform: translateY(-2px); background: #fff; color: var(--pink-400); }
+
+.tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.tool-card {
+  background: linear-gradient(155deg, rgba(255,255,255,0.92), rgba(255,246,251,0.86) 55%, rgba(237,248,255,0.9));
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: var(--shadow-pink), var(--shadow-blue);
+  backdrop-filter: blur(14px);
+  display: flex; flex-direction: column; gap: 14px;
+  scroll-margin-top: 20px;
+}
+.tool-head { display: flex; align-items: center; gap: 12px; }
+.tool-icon {
+  width: 44px; height: 44px; border-radius: 15px; flex: none;
+  display: grid; place-items: center; font-size: 22px; color: #fff;
+  box-shadow: 0 8px 18px rgba(255, 155, 199, 0.28);
+}
+.tool-icon.pink { background: linear-gradient(135deg, #ff9ec8, #ffc2df); }
+.tool-icon.blue { background: linear-gradient(135deg, #9bd5ff, #c4e7ff); }
+.tool-head h2 { margin: 0; font-size: 19px; }
+.tool-head p { margin: 2px 0 0; font-size: 12px; color: var(--ink-soft); }
+
+.display-box {
+  background: #fff; border: 2px solid #ffe0ee; border-radius: 20px;
+  padding: 20px; min-height: 124px; display: flex; align-items: center;
+  font-size: 17px; font-weight: 700; line-height: 1.7;
+  box-shadow: 0 8px 20px rgba(255, 172, 208, 0.14);
+}
+.love-box { border-color: #d8eeff; box-shadow: 0 8px 20px rgba(126, 195, 248, 0.14); }
+
+.tool-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tool-btn {
+  border: 1px solid #e6dff0; background: #fff; color: var(--ink-soft);
+  border-radius: 13px; padding: 9px 16px; font-size: 13px; font-weight: 700;
+  transition: transform .18s, box-shadow .18s, color .18s;
+}
+.tool-btn:hover { transform: translateY(-2px); color: var(--pink-400); box-shadow: 0 8px 18px rgba(255, 165, 205, 0.24); }
+.tool-btn.primary {
+  border: none; color: #fff;
+  background: linear-gradient(120deg, #ff92c2, #8fd0ff);
+  box-shadow: 0 9px 20px rgba(255, 140, 195, 0.3);
+}
+.tool-btn.primary:hover { color: #fff; filter: brightness(1.04); }
+.tool-btn:disabled { opacity: .6; pointer-events: none; }
+
+.mini-search { display: flex; gap: 8px; }
+.mini-search input {
+  flex: 1; min-width: 0; height: 40px; border: 1px solid #e9e4f8; border-radius: 12px;
+  padding: 0 12px; outline: none; background: #fff; font-size: 13px;
+}
+.mini-search input:focus { border-color: var(--pink-300); }
+.mini-search button {
+  border: none; border-radius: 12px; padding: 0 16px; font-size: 13px; font-weight: 700;
+  color: #fff; background: linear-gradient(120deg, var(--pink-300), var(--blue-300));
+}
+.mini-results { display: flex; flex-direction: column; gap: 7px; max-height: 190px; overflow-y: auto; }
+.mini-result {
+  background: #fff; border: 1px solid #f2e8f6; border-radius: 12px;
+  padding: 9px 12px; font-size: 13px; line-height: 1.55; cursor: pointer;
+  transition: border-color .18s, transform .18s;
+}
+.mini-result:hover { border-color: var(--pink-300); transform: translateX(2px); }
+.mini-result mark { background: #ffe0ee; color: #d95e9a; border-radius: 3px; }
+.tool-meta { font-size: 11px; color: var(--ink-soft); min-height: 16px; }
+
+/* 塔罗牌 */
+.tarot-stage { display: grid; place-items: center; padding: 6px 0; }
+.tarot-card {
+  width: min(100%, 240px); aspect-ratio: 2 / 3.1;
+  border-radius: 20px; padding: 6px;
+  background: linear-gradient(145deg, #ffb6d8, #9fd4ff 55%, #ffe0ee);
+  box-shadow: 0 16px 34px rgba(255, 150, 200, 0.3), inset 0 0 0 2px rgba(255,255,255,0.7);
+  transform: rotate(-2deg);
+  transition: transform .35s cubic-bezier(.2,.9,.3,1.3);
+}
+.tarot-card.flip { animation: tarotFlip .5s ease; }
+@keyframes tarotFlip { 0% { transform: rotate(-2deg) scale(1); } 45% { transform: rotate(3deg) scale(.92); } 100% { transform: rotate(-2deg) scale(1); } }
+.tarot-inner {
+  width: 100%; height: 100%; border-radius: 15px;
+  background: radial-gradient(circle at 50% 30%, #fff 0%, #fff6fb 55%, #f0f7ff 100%);
+  border: 1px solid rgba(255,255,255,0.9);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 14px; gap: 8px;
+}
+.tarot-ornament { font-size: 16px; letter-spacing: .25em; color: #d9a0c6; }
+.tarot-name { font-size: 22px; font-weight: 800; line-height: 1.3; }
+.tarot-en { font-size: 11px; letter-spacing: .14em; color: var(--blue-400); text-transform: uppercase; }
+.tarot-orientation { font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: #fff0f7; color: #e077ab; }
+.tarot-orientation.reverse { background: #eef3ff; color: #6d8fd6; }
+.tarot-meaning { font-size: 12px; color: var(--ink-soft); line-height: 1.6; max-height: 100px; overflow-y: auto; }
+.tarot-inner img { max-width: 100%; max-height: 110px; border-radius: 8px; object-fit: contain; }
+
+/* 二维码 */
+#qrText {
+  width: 100%; resize: vertical; border: 2px solid #d8eeff; border-radius: 16px;
+  padding: 12px 14px; font-size: 14px; line-height: 1.6; color: var(--ink);
+  background: #fff; outline: none;
+}
+#qrText:focus { border-color: var(--blue-300); }
+.qr-stage {
+  min-height: 210px; border-radius: 18px; background: #fff;
+  border: 2px dashed #d8eeff; display: grid; place-items: center;
+  padding: 14px; position: relative;
+}
+.qr-stage img { width: 190px; height: 190px; object-fit: contain; border-radius: 10px; }
+.qr-placeholder { font-size: 13px; color: var(--ink-soft); }
+
+@media (max-width: 860px) {
+  .tools-grid { grid-template-columns: 1fr; }
+}

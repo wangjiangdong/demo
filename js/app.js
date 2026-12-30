@@ -2,7 +2,7 @@
   "use strict";
 
   var API_URL = "https://api.yaohud.cn/api/randtext/twqh";
-  var API_KEY = "uRedDLPCaHqLgMYazRe";
+  var API_KEY = window.TAOTAO_API_KEY || "";
   var LS_FAV = "taotao_twqh_favorites";
   var MAX_SEARCH_CALLS = 15;
   var CONCURRENCY = 3;

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="桃桃情话站恋爱工具箱：土味情话、塔罗牌、二维码生成、爱情语录。" />
+  <title>恋爱工具箱 · 桃桃情话站</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/tools.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-blue"></span>
+    <span class="blob blob-lilac"></span>
+    <span class="float-heart h1">♥</span>
+    <span class="float-heart h2">♡</span>
+    <span class="float-heart h3">✦</span>
+    <span class="float-heart h4">♥</span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff9ec8" />
+              <stop offset="100%" stop-color="#8fd0ff" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#heartGrad)" d="M20 34.5C9.5 27.6 4 21.9 4 15.2 4 9.6 8.3 5.5 13.6 5.5c3.1 0 5.3 1.5 6.4 3.4 1.1-1.9 3.3-3.4 6.4-3.4C31.7 5.5 36 9.6 36 15.2c0 6.7-5.5 12.4-16 19.3z"/>
+          <circle cx="14.5" cy="14.5" r="1.7" fill="#fff" opacity=".9"/>
+          <circle cx="25.5" cy="14.5" r="1.7" fill="#fff" opacity=".9"/>
+          <path d="M17 19.5c1.5 1.8 4.5 1.8 6 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>桃桃情话站</strong>
+        <small>3D 小可爱 · 土味情话收集屋</small>
+      </div>
+    </a>
+    <div class="top-actions">
+      <a class="icon-btn" href="index.html">3D 情话屋</a>
+      <a class="icon-btn active-nav" href="tools.html">恋爱工具箱</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="tools-hero">
+      <span class="eyebrow"><i></i> PINK × BLUE · LOVE TOOLKIT</span>
+      <h1>恋爱<em>工具箱</em></h1>
+      <p>土味情话、塔罗牌、二维码生成、爱情语录，一次全都有。</p>
+      <div class="anchor-chips">
+        <a href="#card-twqh">土味情话</a>
+        <a href="#card-tarot">塔罗牌</a>
+        <a href="#card-qr">二维码生成</a>
+        <a href="#card-love">爱情语录</a>
+      </div>
+    </section>
+
+    <section class="tools-grid">
+      <!-- 土味情话 -->
+      <article class="tool-card" id="card-twqh">
+        <div class="tool-head">
+          <span class="tool-icon pink">♥</span>
+          <div><h2>土味情话</h2><p>随机来一句，或按关键词直连检索</p></div>
+        </div>
+        <div class="display-box twqh-box" id="twqhText">正在为你准备一句土味情话…</div>
+        <div class="tool-actions">
+          <button type="button" class="tool-btn primary" id="twqhRandom">随机来一句</button>
+          <button type="button" class="tool-btn" id="twqhCopy">复制</button>
+        </div>
+        <div class="mini-search">
+          <input id="twqhSearch" type="search" placeholder="搜关键词：喜欢、心、月亮…" autocomplete="off" />
+          <button type="button" id="twqhSearchBtn">搜索</button>
+        </div>
+        <div class="mini-results" id="twqhResults"></div>
+        <div class="tool-meta" id="twqhMeta"></div>
+      </article>
+
+      <!-- 塔罗牌 -->
+      <article class="tool-card" id="card-tarot">
+        <div class="tool-head">
+          <span class="tool-icon blue">☾</span>
+          <div><h2>塔罗牌</h2><p>抽一张牌，看看今天的恋爱运势</p></div>
+        </div>
+        <div class="tarot-stage">
+          <div class="tarot-card" id="tarotCard">
+            <div class="tarot-inner">
+              <span class="tarot-ornament">✦ ☾ ✦</span>
+              <div class="tarot-name" id="tarotName">等待抽牌</div>
+              <div class="tarot-en" id="tarotEn">TAROT</div>
+              <span class="tarot-orientation" id="tarotOrientation">—</span>
+              <div class="tarot-meaning" id="tarotMeaning">点击下方按钮，抽取属于你的今日塔罗牌</div>
+              <img id="tarotImg" alt="" hidden onerror="this.hidden=true" />
+            </div>
+          </div>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="tool-btn primary" id="tarotDraw">抽一张塔罗牌</button>
+        </div>
+        <div class="tool-meta" id="tarotMeta"></div>
+      </article>
+
+      <!-- 二维码生成 -->
+      <article class="tool-card" id="card-qr">
+        <div class="tool-head">
+          <span class="tool-icon blue">▦</span>
+          <div><h2>二维码生成</h2><p>把想说的话变成一张二维码</p></div>
+        </div>
+        <textarea id="qrText" rows="3" placeholder="输入要生成二维码的文字或链接…" maxlength="500">喜欢你，是我做过最认真的事。</textarea>
+        <div class="tool-actions">
+          <button type="button" class="tool-btn primary" id="qrGenerate">生成二维码</button>
+          <button type="button" class="tool-btn" id="qrUseLine">用土味情话</button>
+          <button type="button" class="tool-btn" id="qrDownload">下载</button>
+        </div>
+        <div class="qr-stage" id="qrStage">
+          <img id="qrImg" alt="生成的二维码" hidden />
+          <span class="qr-placeholder" id="qrPlaceholder">点击「生成二维码」预览</span>
+        </div>
+        <div class="tool-meta" id="qrMeta"></div>
+      </article>
+
+      <!-- 爱情语录 -->
+      <article class="tool-card" id="card-love">
+        <div class="tool-head">
+          <span class="tool-icon pink">✿</span>
+          <div><h2>爱情语录</h2><p>关于喜欢与陪伴的温柔句子</p></div>
+        </div>
+        <div class="display-box love-box" id="loveText">正在为你准备一句爱情语录…</div>
+        <div class="tool-actions">
+          <button type="button" class="tool-btn primary" id="loveRandom">换一句</button>
+          <button type="button" class="tool-btn" id="loveCopy">复制</button>
+        </div>
+        <div class="tool-meta" id="loveMeta"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>桃桃情话站 · 淡粉与淡蓝的恋爱小屋</span>
+    <span>3D 形象由 Three.js 实时渲染 · 桃桃陪你甜甜地聊</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
