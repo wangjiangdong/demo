@@ -40,7 +40,7 @@
       </div>
     </div>
     <div class="top-actions">
-      <span class="api-status" id="apiStatus"><i class="status-dot"></i>内置词库</span>
+      <span class="api-status" id="apiStatus"><i class="status-dot"></i>未配置密钥</span>
       <button type="button" class="icon-btn" id="settingsBtn" aria-expanded="false">密钥设置</button>
       <button type="button" class="icon-btn" id="favNavBtn">收藏 <span class="badge" id="favCount">0</span></button>
     </div>
@@ -81,7 +81,7 @@
         <div class="intro">
           <span class="eyebrow"><i></i> PINK × BLUE · 3D LOVE</span>
           <h1>让 <em>3D</em> 小可爱<br />把土味情话递给你</h1>
-          <p>淡粉与淡蓝的恋爱氛围，一句随机、一句搜索，把想说的话悄悄藏进气泡里。</p>
+          <p>淡粉与淡蓝的恋爱氛围，随机与搜索均直连妖狐接口，把想说的话悄悄藏进气泡里。</p>
         </div>
 
         <div class="control-card">
@@ -115,7 +115,7 @@
               <button type="button" class="save-btn" id="saveKeyBtn">保存并测试</button>
               <button type="button" class="ghost-btn" id="clearKeyBtn">清除密钥</button>
             </div>
-            <p class="api-hint">接口：<code>https://api.yaohud.cn/api/randtext/twqh?key=你的密钥</code><br />密钥仅保存在当前浏览器本地；未填写时自动使用内置情话库。</p>
+            <p class="api-hint">接口：<code>https://api.yaohud.cn/api/randtext/twqh?key=你的密钥</code><br />搜索与随机生成均直连该接口；密钥仅保存在当前浏览器本地。</p>
             <p class="api-msg" id="apiMsg"></p>
           </div>
         </div>
@@ -141,20 +141,19 @@
       <div class="line-grid" id="lineGrid"></div>
       <div class="empty-state" id="emptyState" hidden>
         <div class="empty-icon">♡</div>
-        <p>没找到匹配的情话，换个关键词试试，或点「随机生成」让桃桃现编一句～</p>
+        <p id="emptyText">在上方搜索框输入关键词，将直接从妖狐接口拉取并筛选情话。</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <span>桃桃情话站 · 淡粉与淡蓝的恋爱小屋</span>
-    <span>3D 形象由 Three.js 实时渲染 · 支持妖狐 API <a href="https://api.yaohud.cn/" target="_blank" rel="noopener">api.yaohud.cn</a></span>
+    <span>3D 形象由 Three.js 实时渲染 · 搜索与随机均直连 <a href="https://api.yaohud.cn/" target="_blank" rel="noopener">妖狐 API</a></span>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="vendor/three.min.js"></script>
-  <script src="js/lines.js"></script>
   <script src="js/character.js"></script>
   <script src="js/app.js"></script>
 </body>
