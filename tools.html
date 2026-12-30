@@ -50,10 +50,10 @@
     <section class="tools-hero">
       <span class="eyebrow"><i></i> PINK × BLUE · LOVE TOOLKIT</span>
       <h1>恋爱<em>工具箱</em></h1>
-      <p>土味情话、塔罗牌、二维码生成、爱情语录、翻译、名人名言，一次全都有。</p>
+      <p>土味情话、二维码生成、爱情语录、翻译、名人名言，一次全都有；塔罗牌在独立页面等你。</p>
       <div class="anchor-chips">
         <a href="#card-twqh">土味情话</a>
-        <a href="#card-tarot">塔罗牌</a>
+        <a href="tarot.html">塔罗牌 ↗</a>
         <a href="#card-qr">二维码生成</a>
         <a href="#card-love">爱情语录</a>
         <a href="#card-fanyi">翻译</a>
@@ -81,28 +81,19 @@
         <div class="tool-meta" id="twqhMeta"></div>
       </article>
 
-      <!-- 塔罗牌 -->
+      <!-- 塔罗牌入口 -->
       <article class="tool-card" id="card-tarot">
         <div class="tool-head">
           <span class="tool-icon blue">☾</span>
-          <div><h2>塔罗牌</h2><p>抽一张牌，看看今天的恋爱运势</p></div>
+          <div><h2>塔罗牌</h2><p>独立页面 · 22 张大阿卡纳与精确解读</p></div>
         </div>
-        <div class="tarot-stage">
-          <div class="tarot-card" id="tarotCard">
-            <div class="tarot-inner">
-              <span class="tarot-ornament">✦ ☾ ✦</span>
-              <div class="tarot-name" id="tarotName">等待抽牌</div>
-              <div class="tarot-en" id="tarotEn">TAROT</div>
-              <span class="tarot-orientation" id="tarotOrientation">—</span>
-              <div class="tarot-meaning" id="tarotMeaning">点击下方按钮，抽取属于你的今日塔罗牌</div>
-              <img id="tarotImg" alt="" hidden onerror="this.hidden=true" />
-            </div>
-          </div>
+        <div class="display-box" style="border-color:#e2d6ff;font-size:15px">
+          收录 22 张大阿卡纳的编号、元素、星象、关键词与正逆位释义，结合实时抽牌给出更精确的爱情、事业与建议解读。
         </div>
         <div class="tool-actions">
-          <button type="button" class="tool-btn primary" id="tarotDraw">抽一张塔罗牌</button>
+          <a class="tool-btn primary" href="tarot.html" style="text-decoration:none">进入塔罗牌页面</a>
         </div>
-        <div class="tool-meta" id="tarotMeta"></div>
+        <div class="tool-meta">独立页面：tarot.html</div>
       </article>
 
       <!-- 二维码生成 -->
@@ -145,11 +136,67 @@
           <div><h2>翻译</h2><p>把想说的话译成另一种语言</p></div>
         </div>
         <div class="translate-row">
-          <select id="fanyiDirection" aria-label="翻译方向">
-            <option value="zh,en">中文 → 英文</option>
-            <option value="en,zh">英文 → 中文</option>
-            <option value="auto,en">自动识别 → 英文</option>
-            <option value="auto,zh">自动识别 → 中文</option>
+          <select id="fanyiFrom" aria-label="源语言">
+            <option value="auto">自动检测</option>
+            <option value="zh" selected>中文</option>
+            <option value="en">英语</option>
+            <option value="jp">日语</option>
+            <option value="kor">韩语</option>
+            <option value="yue">粤语</option>
+            <option value="wyw">文言文</option>
+            <option value="fra">法语</option>
+            <option value="spa">西班牙语</option>
+            <option value="th">泰语</option>
+            <option value="ara">阿拉伯语</option>
+            <option value="ru">俄语</option>
+            <option value="pt">葡萄牙语</option>
+            <option value="de">德语</option>
+            <option value="it">意大利语</option>
+            <option value="el">希腊语</option>
+            <option value="nl">荷兰语</option>
+            <option value="pl">波兰语</option>
+            <option value="bul">保加利亚语</option>
+            <option value="est">爱沙尼亚语</option>
+            <option value="dan">丹麦语</option>
+            <option value="fin">芬兰语</option>
+            <option value="cs">捷克语</option>
+            <option value="rom">罗马尼亚语</option>
+            <option value="slo">斯洛文尼亚语</option>
+            <option value="swe">瑞典语</option>
+            <option value="hu">匈牙利语</option>
+            <option value="cht">繁体中文</option>
+            <option value="vie">越南语</option>
+          </select>
+          <span style="font-size:13px;color:var(--ink-soft)">→</span>
+          <select id="fanyiTo" aria-label="目标语言">
+            <option value="en" selected>英语</option>
+            <option value="zh">中文</option>
+            <option value="jp">日语</option>
+            <option value="kor">韩语</option>
+            <option value="yue">粤语</option>
+            <option value="wyw">文言文</option>
+            <option value="fra">法语</option>
+            <option value="spa">西班牙语</option>
+            <option value="th">泰语</option>
+            <option value="ara">阿拉伯语</option>
+            <option value="ru">俄语</option>
+            <option value="pt">葡萄牙语</option>
+            <option value="de">德语</option>
+            <option value="it">意大利语</option>
+            <option value="el">希腊语</option>
+            <option value="nl">荷兰语</option>
+            <option value="pl">波兰语</option>
+            <option value="bul">保加利亚语</option>
+            <option value="est">爱沙尼亚语</option>
+            <option value="dan">丹麦语</option>
+            <option value="fin">芬兰语</option>
+            <option value="cs">捷克语</option>
+            <option value="rom">罗马尼亚语</option>
+            <option value="slo">斯洛文尼亚语</option>
+            <option value="swe">瑞典语</option>
+            <option value="hu">匈牙利语</option>
+            <option value="cht">繁体中文</option>
+            <option value="vie">越南语</option>
           </select>
           <button type="button" class="tool-btn" id="fanyiUseLine">用土味情话</button>
         </div>

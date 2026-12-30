@@ -4,7 +4,6 @@
   var KEY = window.TAOTAO_API_KEY || "";
   var API = {
     twqh: "https://api.yaohud.cn/api/randtext/twqh",
-    tarot: "https://api.yaohud.cn/api/v6/tarot_cards/api",
     qrcode: "https://api.yaohud.cn/api/v2/phpqrcode/qrcode",
     love: "https://api.yaohud.cn/api/randtext/aiqingyl",
     fanyi: "https://api.yaohud.cn/api/v5/fanyi",
@@ -144,33 +143,6 @@
     runBatch();
   }
 
-  // 塔罗牌
-  function drawTarot() {
-    $("tarotDraw").disabled = true;
-    $("tarotMeta").textContent = "正在洗牌…";
-    fetchJson(API.tarot).then(function (d) {
-      if (!d) throw new Error("未返回牌面");
-      $("tarotName").textContent = d.name_cn || d.name || "神秘之牌";
-      $("tarotEn").textContent = d.name_en || "TAROT";
-      var positive = d.is_positive !== false;
-      var badge = $("tarotOrientation");
-      badge.textContent = positive ? "正位" : "逆位";
-      badge.classList.toggle("reverse", !positive);
-      $("tarotMeaning").textContent = (d.description || (positive ? d.positive : d.negative) || "静待缘分开示").trim();
-      var img = $("tarotImg");
-      if (d.image_url) { img.src = d.image_url; img.hidden = false; }
-      else img.hidden = true;
-      $("tarotCard").classList.remove("flip");
-      void $("tarotCard").offsetWidth;
-      $("tarotCard").classList.add("flip");
-      $("tarotMeta").textContent = "抽牌完成 · " + (positive ? "正位" : "逆位");
-    }).catch(function (err) {
-      $("tarotMeta").textContent = err.message;
-    }).then(function () {
-      $("tarotDraw").disabled = false;
-    });
-  }
-
   // 二维码生成
   function makeQr() {
     var text = $("qrText").value.trim();
@@ -226,10 +198,11 @@
   function translate() {
     var text = $("fanyiText").value.trim();
     if (!text) { toast("先输入要翻译的内容"); $("fanyiText").focus(); return; }
-    var pair = $("fanyiDirection").value.split(",");
+    var from = $("fanyiFrom").value;
+    var to = $("fanyiTo").value;
     $("fanyiGo").disabled = true;
     $("fanyiMeta").textContent = "正在翻译…";
-    fetchJson(API.fanyi, { text: text, from: pair[0], to: pair[1] }).then(function (data) {
+    fetchJson(API.fanyi, { text: text, from: from, to: to }).then(function (data) {
       var inner = data && data.data ? data.data : data;
       var result = inner && (inner.jieguo || inner.result || inner.translated || inner.text);
       if (typeof result !== "string") throw new Error("接口未返回译文");
@@ -266,8 +239,6 @@
   $("twqhCopy").addEventListener("click", function () { copyText(state.twqh); });
   $("twqhSearchBtn").addEventListener("click", function () { searchTwqh($("twqhSearch").value); });
   $("twqhSearch").addEventListener("input", function () { searchTwqh($("twqhSearch").value); });
-
-  $("tarotDraw").addEventListener("click", drawTarot);
 
   $("qrGenerate").addEventListener("click", makeQr);
   $("qrUseLine").addEventListener("click", function () {
