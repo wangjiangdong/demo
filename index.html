@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="桃桃情话站：淡粉与淡蓝的土味情话小屋，3D 可爱动漫形象陪你随机生成与搜索土味情话，支持接入妖狐 API。" />
+  <title>桃桃情话站 · 3D 小可爱的土味情话</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-pink"></span>
+    <span class="blob blob-blue"></span>
+    <span class="blob blob-lilac"></span>
+    <span class="float-heart h1">♥</span>
+    <span class="float-heart h2">♡</span>
+    <span class="float-heart h3">✦</span>
+    <span class="float-heart h4">♥</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff9ec8" />
+              <stop offset="100%" stop-color="#8fd0ff" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#heartGrad)" d="M20 34.5C9.5 27.6 4 21.9 4 15.2 4 9.6 8.3 5.5 13.6 5.5c3.1 0 5.3 1.5 6.4 3.4 1.1-1.9 3.3-3.4 6.4-3.4C31.7 5.5 36 9.6 36 15.2c0 6.7-5.5 12.4-16 19.3z"/>
+          <circle cx="14.5" cy="14.5" r="1.7" fill="#fff" opacity=".9"/>
+          <circle cx="25.5" cy="14.5" r="1.7" fill="#fff" opacity=".9"/>
+          <path d="M17 19.5c1.5 1.8 4.5 1.8 6 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>桃桃情话站</strong>
+        <small>3D 小可爱 · 土味情话收集屋</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="api-status" id="apiStatus"><i class="status-dot"></i>内置词库</span>
+      <button type="button" class="icon-btn" id="settingsBtn" aria-expanded="false">密钥设置</button>
+      <button type="button" class="icon-btn" id="favNavBtn">收藏 <span class="badge" id="favCount">0</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="stage-column">
+        <div class="stage-card">
+          <div class="speech-bubble" id="speechBubble" aria-live="polite">
+            <div class="bubble-head">
+              <span class="speaker-dot"></span>
+              <span>桃桃悄悄对你说</span>
+              <span class="typing-indicator" id="typingIndicator" hidden><i></i><i></i><i></i></span>
+            </div>
+            <p class="bubble-text" id="bubbleText">点一下「随机来一句」，让我把第一句土味情话递给你吧～</p>
+            <div class="bubble-actions">
+              <button type="button" class="mini-btn" id="copyBtn">复制</button>
+              <button type="button" class="mini-btn" id="readBtn">朗读</button>
+              <button type="button" class="mini-btn" id="favBtn">♡ 收藏</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="characterStage" role="img" aria-label="3D 可爱动漫形象桃桃" title="拖动旋转，点击再来一句">
+            <canvas id="characterCanvas"></canvas>
+            <div class="stage-hint">拖动旋转 · 点我再来一句</div>
+            <div class="webgl-fallback" id="webglFallback" hidden>当前浏览器暂不支持 3D 渲染，情话功能仍可正常使用哦～</div>
+          </div>
+
+          <div class="stage-footer">
+            <span class="source-badge" id="sourceBadge">内置情话库</span>
+            <span class="tag-pill" id="currentTag">甜到掉牙</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-column">
+        <div class="intro">
+          <span class="eyebrow"><i></i> PINK × BLUE · 3D LOVE</span>
+          <h1>让 <em>3D</em> 小可爱<br />把土味情话递给你</h1>
+          <p>淡粉与淡蓝的恋爱氛围，一句随机、一句搜索，把想说的话悄悄藏进气泡里。</p>
+        </div>
+
+        <div class="control-card">
+          <button type="button" class="primary-btn" id="randomBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2l2.1 6.1L20 10l-5.9 1.9L12 18l-2.1-6.1L4 10l5.9-1.9L12 2zm7 13l1 2.9L23 19l-3 1-1 3-1-3-3-1 3-1.1 1-2.9z"/></svg>
+            <span>随机生成土味情话</span>
+          </button>
+
+          <label class="search-label" for="searchInput">搜索情话</label>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="试试搜：喜欢、月亮、小可爱、心…" autocomplete="off" />
+            <button type="button" class="clear-btn" id="clearSearchBtn" aria-label="清空搜索" hidden>×</button>
+          </div>
+          <div class="quick-chips" id="quickChips">
+            <button type="button" data-keyword="喜欢">喜欢</button>
+            <button type="button" data-keyword="心">心</button>
+            <button type="button" data-keyword="一辈子">一辈子</button>
+            <button type="button" data-keyword="月亮">月亮</button>
+            <button type="button" data-keyword="甜">甜</button>
+          </div>
+
+          <div class="api-panel" id="apiPanel" hidden>
+            <div class="api-panel-head">
+              <strong>接入妖狐 API</strong>
+              <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="关闭">×</button>
+            </div>
+            <label for="apiKeyInput">你的妖狐接口密钥（key）</label>
+            <input id="apiKeyInput" type="password" placeholder="在 api.yaohud.cn 控制台 → 密钥管理获取" autocomplete="off" />
+            <div class="api-panel-actions">
+              <button type="button" class="save-btn" id="saveKeyBtn">保存并测试</button>
+              <button type="button" class="ghost-btn" id="clearKeyBtn">清除密钥</button>
+            </div>
+            <p class="api-hint">接口：<code>https://api.yaohud.cn/api/randtext/twqh?key=你的密钥</code><br />密钥仅保存在当前浏览器本地；未填写时自动使用内置情话库。</p>
+            <p class="api-msg" id="apiMsg"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><i></i> 情话小贝壳</span>
+          <h2 id="libraryTitle">全部情话</h2>
+        </div>
+        <div class="category-tabs" id="categoryTabs">
+          <button type="button" class="active" data-cat="all">全部</button>
+          <button type="button" data-cat="sweet">甜到掉牙</button>
+          <button type="button" data-cat="earthy">土到极致</button>
+          <button type="button" data-cat="confess">表白专用</button>
+          <button type="button" data-cat="playful">俏皮撩人</button>
+          <button type="button" data-cat="fav">我的收藏</button>
+        </div>
+      </div>
+      <div class="result-meta" id="resultMeta"></div>
+      <div class="line-grid" id="lineGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">♡</div>
+        <p>没找到匹配的情话，换个关键词试试，或点「随机生成」让桃桃现编一句～</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>桃桃情话站 · 淡粉与淡蓝的恋爱小屋</span>
+    <span>3D 形象由 Three.js 实时渲染 · 支持妖狐 API <a href="https://api.yaohud.cn/" target="_blank" rel="noopener">api.yaohud.cn</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/lines.js"></script>
+  <script src="js/character.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
