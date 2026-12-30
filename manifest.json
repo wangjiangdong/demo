@@ -1,0 +1,64 @@
+{
+  "id": "./",
+  "name": "桃桃情话站 · 3D 小可爱的土味情话",
+  "short_name": "桃桃情话",
+  "description": "淡粉与淡蓝的土味情话小屋，3D 可爱动漫形象桃桃陪你随机生成与搜索土味情话。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#fff5f9",
+  "theme_color": "#ffcbe2",
+  "categories": ["entertainment", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "恋爱工具箱",
+      "short_name": "工具箱",
+      "description": "二维码、爱情语录、翻译、名人名言",
+      "url": "./tools.html",
+      "icons": [
+        {
+          "src": "icons/shortcut-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "塔罗牌",
+      "short_name": "塔罗牌",
+      "description": "抽一张塔罗牌，看详细解读",
+      "url": "./tarot.html",
+      "icons": [
+        {
+          "src": "icons/shortcut-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

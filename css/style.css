@@ -291,6 +291,82 @@ a { color: var(--pink-400); }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* PWA 安装引导 */
+.install-bar {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%); z-index: 80;
+  width: min(560px, calc(100vw - 24px));
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px 10px 10px;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: 22px;
+  box-shadow: var(--shadow-pink), var(--shadow-blue);
+  animation: installIn .35s ease both;
+}
+@keyframes installIn {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.install-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex: none;
+  box-shadow: 0 6px 14px rgba(255, 150, 198, 0.28);
+}
+.install-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.32; }
+.install-copy strong { font-size: 14px; color: var(--ink); }
+.install-copy span { font-size: 11px; color: var(--ink-soft); }
+.install-btn {
+  flex: none; border: none; border-radius: 999px; padding: 8px 14px;
+  background: linear-gradient(135deg, var(--pink-300), var(--blue-300));
+  color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(255, 152, 200, 0.32);
+}
+.install-btn:active { transform: scale(0.97); }
+.install-close {
+  flex: none; width: 28px; height: 28px; border: none; border-radius: 50%;
+  background: #f6eef8; color: var(--ink-soft); font-size: 16px; line-height: 1;
+}
+body.has-install-bar .toast { bottom: 104px; }
+
+.install-modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 18px;
+  background: rgba(85, 70, 92, 0.42);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.install-modal-inner {
+  position: relative; width: min(440px, 100%); max-height: calc(100vh - 36px); overflow: auto;
+  background: linear-gradient(160deg, #ffffff, #fff6fb 58%, #f1f9ff);
+  border: 1px solid var(--border); border-radius: 26px; padding: 26px 24px 22px;
+  box-shadow: 0 24px 60px rgba(150, 110, 170, 0.28); text-align: center;
+  animation: installPop .26s ease both;
+}
+@keyframes installPop {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+.install-modal-icon {
+  width: 60px; height: 60px; border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(255, 150, 198, 0.3);
+}
+.install-modal-inner h3 { margin: 12px 0 6px; font-size: 19px; color: var(--ink); }
+.install-modal-sub { margin: 0 0 14px; font-size: 13px; color: var(--ink-soft); }
+.install-steps {
+  margin: 0; padding: 0 0 0 20px; text-align: left;
+  display: flex; flex-direction: column; gap: 9px;
+  font-size: 13.5px; color: var(--ink);
+}
+.install-steps li::marker { color: var(--pink-400); font-weight: 800; }
+.install-note {
+  margin: 14px 0 0; font-size: 12px; color: var(--ink-soft); text-align: left;
+  background: #fff2f8; border: 1px dashed #ffd0e4; border-radius: 12px; padding: 8px 11px;
+}
+.install-modal-close {
+  position: absolute; top: 12px; right: 12px; width: 30px; height: 30px;
+  border: none; border-radius: 50%; background: #f6eef8; color: var(--ink-soft);
+  font-size: 17px; line-height: 1;
+}
+
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .stage-column { order: 2; }
@@ -311,4 +387,10 @@ a { color: var(--pink-400); }
   .intro h1 { font-size: 29px; }
   .line-grid { grid-template-columns: 1fr; }
   .section-head { align-items: flex-start; }
+  .install-bar { gap: 8px; padding: 9px 10px 9px 9px; border-radius: 20px; }
+  .install-icon { width: 40px; height: 40px; border-radius: 11px; }
+  .install-copy strong { font-size: 13px; }
+  .install-copy span { font-size: 10.5px; }
+  .install-btn { padding: 8px 12px; }
+  body.has-install-bar .toast { bottom: 112px; }
 }
