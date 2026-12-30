@@ -106,13 +106,14 @@
         <div class="tool-actions">
           <button type="button" class="tool-btn primary" id="qrGenerate">生成二维码</button>
           <button type="button" class="tool-btn" id="qrUseLine">用土味情话</button>
-          <button type="button" class="tool-btn" id="qrDownload">下载</button>
+          <button type="button" class="tool-btn" id="qrSite">网站链接</button>
+          <button type="button" class="tool-btn" id="qrDownload">下载原图</button>
         </div>
-        <div class="qr-stage" id="qrStage">
+        <div class="qr-stage" id="qrStage" title="点击放大，便于微信扫一扫">
           <img id="qrImg" alt="生成的二维码" hidden />
           <span class="qr-placeholder" id="qrPlaceholder">点击「生成二维码」预览</span>
         </div>
-        <div class="tool-meta" id="qrMeta"></div>
+        <div class="tool-meta" id="qrMeta">微信扫一扫或长按识别均可；点击二维码可放大</div>
       </article>
 
       <!-- 爱情语录 -->
@@ -219,10 +220,26 @@
           <div><h2>名人名言</h2><p>随机一句值得收藏的话</p></div>
         </div>
         <div class="display-box quote-box" id="quoteText">正在为你准备一句名人名言…</div>
+        <div class="quote-chips" id="quoteChips">
+          <button type="button" class="active" data-cat="all">不限</button>
+          <button type="button" data-cat="love">爱情</button>
+          <button type="button" data-cat="family">亲情</button>
+          <button type="button" data-cat="friend">友情</button>
+          <button type="button" data-cat="scene">环境风景</button>
+          <button type="button" data-cat="life">人生</button>
+          <button type="button" data-cat="inspire">励志</button>
+          <button type="button" data-cat="homesick">思乡</button>
+          <button type="button" data-cat="campus">校园</button>
+        </div>
+        <div class="mini-search">
+          <input id="quoteKeyword" type="search" placeholder="自定义限定词：月亮、母亲、风…" autocomplete="off" />
+          <button type="button" id="quoteFilterBtn">按词筛选</button>
+        </div>
         <div class="tool-actions">
           <button type="button" class="tool-btn primary" id="quoteRandom">换一句</button>
           <button type="button" class="tool-btn" id="quoteCopy">复制</button>
         </div>
+        <div class="mini-results" id="quoteResults"></div>
         <div class="tool-meta" id="quoteMeta"></div>
       </article>
     </section>
@@ -232,6 +249,14 @@
     <span>桃桃情话站 · 淡粉与淡蓝的恋爱小屋</span>
     <span>3D 形象由 Three.js 实时渲染 · 桃桃陪你甜甜地聊</span>
   </footer>
+
+  <div class="qr-modal" id="qrModal" hidden title="点击关闭">
+    <div class="qr-modal-inner">
+      <button type="button" class="qr-modal-close" id="qrModalClose" aria-label="关闭">×</button>
+      <img id="qrModalImg" alt="放大的二维码" />
+      <p>微信扫一扫 · 或长按识别图中二维码</p>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

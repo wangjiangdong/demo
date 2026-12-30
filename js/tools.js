@@ -10,8 +10,19 @@
     quote: "https://api.yaohud.cn/api/randtext/get"
   };
 
+  var QUOTE_CATEGORIES = {
+    love: ["爱情", "恋人", "相爱", "恋爱", "心动", "相思", "思念", "余生", "牵手", "深情", "爱人", "白头", "真爱", "情话", "缘分", "表白", "倾心", "相守"],
+    family: ["亲情", "家人", "父母", "父亲", "母亲", "爸爸", "妈妈", "家庭", "儿女", "团圆", "养育", "长辈", "家乡", "归家"],
+    friend: ["友情", "朋友", "友谊", "知己", "知音", "同行", "并肩", "兄弟", "闺蜜", "相逢"],
+    scene: ["风景", "自然", "微风", "风雨", "风", "雨", "雪", "月亮", "星星", "白云", "山", "海", "花", "树", "天空", "阳光", "森林", "湖", "河", "春天", "夏天", "秋天", "冬天", "黄昏", "日落", "清晨", "雾", "夜空", "星光"],
+    life: ["人生", "生活", "岁月", "时光", "命运", "成长", "选择", "平凡", "活着", "世界", "意义", "经历", "自由", "过去", "未来"],
+    inspire: ["努力", "坚持", "奋斗", "梦想", "勇气", "希望", "成功", "失败", "向前", "拼搏", "目标", "力量", "自信", "不放弃", "逆风"],
+    homesick: ["故乡", "思乡", "游子", "漂泊", "远行", "故土", "乡愁", "团圆", "童年", "归乡"],
+    campus: ["校园", "学校", "课堂", "同学", "老师", "书本", "少年", "青春", "考试", "教室", "大学", "毕业"]
+  };
+
   var $ = function (id) { return document.getElementById(id); };
-  var state = { twqh: "", love: "", quote: "", fanyiResult: "", qrUrl: "", searchSeq: 0 };
+  var state = { twqh: "", love: "", quote: "", fanyiResult: "", qrUrl: "", searchSeq: 0, quoteSeq: 0, quoteCat: "all", quoteKeyword: "" };
 
   function apiUrl(base, params) {
     var url = base + "?key=" + encodeURIComponent(KEY);
@@ -153,7 +164,7 @@
     $("qrImg").onload = function () {
       $("qrImg").hidden = false;
       $("qrPlaceholder").hidden = true;
-      $("qrMeta").textContent = "二维码已生成，可点击下载";
+      $("qrMeta").textContent = "已生成高清二维码（870×870），微信扫一扫或长按识别均可，点击可放大";
     };
     $("qrImg").onerror = function () {
       $("qrImg").hidden = true;
@@ -218,20 +229,85 @@
     });
   }
 
-  // 名人名言
+  // 名人名言（支持分类与自定义限定词，直连接口批量筛选）
+  function quoteMatches(text, words) {
+    for (var i = 0; i < words.length; i++) {
+      if (text.indexOf(words[i]) !== -1) return true;
+    }
+    return false;
+  }
   function loadQuote() {
+    var seq = ++state.quoteSeq;
+    var catWords = QUOTE_CATEGORIES[state.quoteCat] || [];
+    var custom = state.quoteKeyword.trim().toLowerCase().split(/[\s,，、]+/).filter(Boolean);
+    var box = $("quoteResults");
     $("quoteRandom").disabled = true;
-    fetchJson(API.quote).then(function (data) {
+    box.innerHTML = "";
+
+    var needFilter = catWords.length > 0 || custom.length > 0;
+    if (!needFilter) {
+      fetchJson(API.quote).then(function (data) {
+        if (seq !== state.quoteSeq) return;
+        var text = textOf(data);
+        if (!text) throw new Error("接口未返回内容");
+        state.quote = text;
+        $("quoteText").textContent = text;
+        $("quoteMeta").textContent = "已更新一句名人名言";
+      }).catch(function (err) {
+        if (seq === state.quoteSeq) $("quoteMeta").textContent = err.message;
+      }).then(function () {
+        if (seq === state.quoteSeq) $("quoteRandom").disabled = false;
+      });
+      return;
+    }
+
+    var label = state.quoteKeyword.trim() || (document.querySelector('#quoteChips button.active') || {}).textContent || "限定词";
+    $("quoteMeta").textContent = "正在按「" + label + "」从接口筛选…";
+    var attempted = 0, fetched = 0, matched = [], seen = {}, failed = false;
+    var MAX = custom.length ? 30 : 24;
+
+    function handle(data) {
       var text = textOf(data);
-      if (!text) throw new Error("接口未返回内容");
-      state.quote = text;
-      $("quoteText").textContent = text;
-      $("quoteMeta").textContent = "已更新一句名人名言";
-    }).catch(function (err) {
-      $("quoteMeta").textContent = err.message;
-    }).then(function () {
-      $("quoteRandom").disabled = false;
-    });
+      fetched++;
+      if (!text || seen[text]) return;
+      seen[text] = true;
+      var hitCat = catWords.length === 0 || quoteMatches(text, catWords);
+      var hitCustom = custom.length === 0 || quoteMatches(text.toLowerCase(), custom);
+      if (hitCat && hitCustom) matched.push(text);
+    }
+    function runBatch() {
+      if (seq !== state.quoteSeq) return;
+      var jobs = [];
+      for (var i = 0; i < 3 && attempted < MAX; i++) {
+        attempted++;
+        jobs.push(fetchJson(API.quote).then(handle).catch(function () { failed = true; }));
+      }
+      Promise.all(jobs).then(function () {
+        if (seq !== state.quoteSeq) return;
+        box.innerHTML = "";
+        matched.slice(0, 6).forEach(function (text) {
+          var div = document.createElement("div");
+          div.className = "mini-result";
+          div.textContent = text;
+          div.addEventListener("click", function () {
+            state.quote = text;
+            $("quoteText").textContent = text;
+          });
+          box.appendChild(div);
+        });
+        if (matched.length) {
+          state.quote = matched[0];
+          $("quoteText").textContent = matched[0];
+        }
+        $("quoteMeta").textContent = failed && fetched === 0
+          ? "请求太频繁，稍后再试"
+          : "已拉取 " + fetched + " 条，命中「" + label + "」" + matched.length + " 条" +
+            (matched.length === 0 ? "，可点「换一句」再筛一次" : "");
+        if (matched.length < 3 && attempted < MAX) runBatch();
+        else $("quoteRandom").disabled = false;
+      });
+    }
+    runBatch();
   }
 
   // 事件绑定
@@ -246,7 +322,21 @@
     $("qrText").value = state.twqh;
     makeQr();
   });
+  $("qrSite").addEventListener("click", function () {
+    $("qrText").value = location.href;
+    makeQr();
+  });
   $("qrDownload").addEventListener("click", downloadQr);
+  $("qrStage").addEventListener("click", function () {
+    if (!state.qrUrl) return;
+    $("qrModalImg").src = state.qrUrl;
+    $("qrModal").hidden = false;
+  });
+  function closeQrModal() { $("qrModal").hidden = true; }
+  $("qrModalClose").addEventListener("click", closeQrModal);
+  $("qrModal").addEventListener("click", function (e) {
+    if (e.target === $("qrModal")) closeQrModal();
+  });
 
   $("loveRandom").addEventListener("click", loadLove);
   $("loveCopy").addEventListener("click", function () { copyText(state.love); });
@@ -261,6 +351,25 @@
 
   $("quoteRandom").addEventListener("click", loadQuote);
   $("quoteCopy").addEventListener("click", function () { copyText(state.quote); });
+  $("quoteChips").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-cat]");
+    if (!btn) return;
+    state.quoteCat = btn.dataset.cat;
+    Array.prototype.forEach.call($("quoteChips").children, function (b) {
+      b.classList.toggle("active", b === btn);
+    });
+    loadQuote();
+  });
+  $("quoteFilterBtn").addEventListener("click", function () {
+    state.quoteKeyword = $("quoteKeyword").value.trim();
+    loadQuote();
+  });
+  $("quoteKeyword").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      state.quoteKeyword = $("quoteKeyword").value.trim();
+      loadQuote();
+    }
+  });
 
   loadTwqh();
   loadLove();
