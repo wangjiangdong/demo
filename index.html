@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="桃桃情话站：淡粉与淡蓝的土味情话小屋，3D 可爱动漫形象陪你随机生成与搜索土味情话，支持接入妖狐 API。" />
+  <meta name="description" content="桃桃情话站：淡粉与淡蓝的土味情话小屋，3D 可爱动漫形象陪你随机生成与搜索土味情话。" />
   <title>桃桃情话站 · 3D 小可爱的土味情话</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -40,8 +40,6 @@
       </div>
     </div>
     <div class="top-actions">
-      <span class="api-status" id="apiStatus"><i class="status-dot"></i>未配置密钥</span>
-      <button type="button" class="icon-btn" id="settingsBtn" aria-expanded="false">密钥设置</button>
       <button type="button" class="icon-btn" id="favNavBtn">收藏 <span class="badge" id="favCount">0</span></button>
     </div>
   </header>
@@ -71,7 +69,7 @@
           </div>
 
           <div class="stage-footer">
-            <span class="source-badge" id="sourceBadge">内置情话库</span>
+            <span class="source-badge" id="sourceBadge">接口实时返回</span>
             <span class="tag-pill" id="currentTag">甜到掉牙</span>
           </div>
         </div>
@@ -81,7 +79,7 @@
         <div class="intro">
           <span class="eyebrow"><i></i> PINK × BLUE · 3D LOVE</span>
           <h1>让 <em>3D</em> 小可爱<br />把土味情话递给你</h1>
-          <p>淡粉与淡蓝的恋爱氛围，随机与搜索均直连妖狐接口，把想说的话悄悄藏进气泡里。</p>
+          <p>淡粉与淡蓝的恋爱氛围，随机与搜索直连接口，把想说的话悄悄藏进气泡里。</p>
         </div>
 
         <div class="control-card">
@@ -102,21 +100,6 @@
             <button type="button" data-keyword="一辈子">一辈子</button>
             <button type="button" data-keyword="月亮">月亮</button>
             <button type="button" data-keyword="甜">甜</button>
-          </div>
-
-          <div class="api-panel" id="apiPanel" hidden>
-            <div class="api-panel-head">
-              <strong>接入妖狐 API</strong>
-              <button type="button" class="close-btn" id="closeSettingsBtn" aria-label="关闭">×</button>
-            </div>
-            <label for="apiKeyInput">你的妖狐接口密钥（key）</label>
-            <input id="apiKeyInput" type="password" placeholder="在 api.yaohud.cn 控制台 → 密钥管理获取" autocomplete="off" />
-            <div class="api-panel-actions">
-              <button type="button" class="save-btn" id="saveKeyBtn">保存并测试</button>
-              <button type="button" class="ghost-btn" id="clearKeyBtn">清除密钥</button>
-            </div>
-            <p class="api-hint">接口：<code>https://api.yaohud.cn/api/randtext/twqh?key=你的密钥</code><br />搜索与随机生成均直连该接口；密钥仅保存在当前浏览器本地。</p>
-            <p class="api-msg" id="apiMsg"></p>
           </div>
         </div>
       </div>
@@ -141,14 +124,14 @@
       <div class="line-grid" id="lineGrid"></div>
       <div class="empty-state" id="emptyState" hidden>
         <div class="empty-icon">♡</div>
-        <p id="emptyText">在上方搜索框输入关键词，将直接从妖狐接口拉取并筛选情话。</p>
+        <p id="emptyText">在上方搜索框输入关键词，将直接从接口拉取并筛选情话。</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <span>桃桃情话站 · 淡粉与淡蓝的恋爱小屋</span>
-    <span>3D 形象由 Three.js 实时渲染 · 搜索与随机均直连 <a href="https://api.yaohud.cn/" target="_blank" rel="noopener">妖狐 API</a></span>
+    <span>3D 形象由 Three.js 实时渲染 · 桃桃陪你甜甜地聊</span>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
